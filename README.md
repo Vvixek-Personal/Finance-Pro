@@ -1,6 +1,6 @@
 <!-- GLOW-LABS-README-HERO:START -->
 <p align="center">
-  <img width="100%" src="https://capsule-render.vercel.app/api?type=waving&height=220&section=header&color=0%3A064E3B%2C100%3A0F766E&text=Financer%20Pro&fontSize=54&fontColor=FFFFFF&fontAlignY=36&desc=Take%20control%20of%20your%20money&descAlignY=60&animation=fadeIn" alt="Financer Pro banner" />
+  <img width="100%" src="https://capsule-render.vercel.app/api?type=waving&height=220&section=header&color=0%3A064E3B%2C100%3A0F766E&text=Financer%20Pro&fontSize=54&fontColor=FFFFFF&fontAlignY=36&desc=Take%20control%20of%20your%20money&descAlignY=60&animation=fadeIn" alt="Finance Pro banner" />
 </p>
 
 <p align="center">
