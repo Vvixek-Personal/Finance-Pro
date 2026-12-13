@@ -1,0 +1,6 @@
+{
+  "name": "Expense Tracker",
+  "description": "A personal finance and expense tracker with local Room storage, interactive Canvas-drawn analytics, and on-device backup and recovery.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

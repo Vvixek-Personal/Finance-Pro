@@ -1,0 +1,7 @@
+{
+  "name": "financer-pro",
+  "private": true,
+  "scripts": {
+    "build": "./gradlew assembleDebug --no-daemon"
+  }
+}

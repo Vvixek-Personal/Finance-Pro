@@ -1,0 +1,566 @@
+package com.agon.app.data
+
+import android.content.Context
+import android.content.SharedPreferences
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+
+data class AppSettingsState(
+    val appPin: String? = null,
+    val isAnimationEnabled: Boolean = true,
+    val themeMode: String = "SYSTEM",
+    val themeIndex: Int = 0,
+    val language: String = "English",
+    val userName: String = "",
+    val userDob: String = "",
+    val currencyCode: String = "INR",
+    val currencySymbol: String = "₹",
+    val currencyName: String = "Indian Rupee",
+    val monthlyBudget: Double = 0.0,
+    val isAppLocked: Boolean = false,
+    val privacyModeEnabled: Boolean = false,
+    val hideSensitiveAmounts: Boolean = false,
+    val screenshotProtection: Boolean = false,
+    val autoLockDuration: String = "NEVER",
+    val biometricEnabled: Boolean = false,
+    val pinLockoutUntil: Long = 0L,
+    val customThemeHue: Float = 210f,
+    val isFollowDeviceColors: Boolean = true,
+    val fontFamily: String = "Default",
+    val hapticsEnabled: Boolean = true,
+    val highContrastMode: Boolean = false,
+    val cardGlowAnimation: Boolean = true,
+    val defaultPaymentMode: String = "UPI",
+    val highAmountWarningEnabled: Boolean = false,
+    val highAmountThreshold: Double = 5000.0,
+    val billReminderTiming: String = "0",
+    val billReminderPreferredTime: String = "09:00",
+    val billAutoMarkPaid: Boolean = false,
+    val autoBackupEnabled: Boolean = false,
+    val lastBackupTimestamp: String = "Never",
+    val textSize: String = "Normal",
+    val compactLayout: Boolean = false,
+    val dateFormat: String = "dd/MM/yyyy",
+    val firstDayOfWeek: String = "Monday",
+    val showCents: Boolean = true,
+    val confirmBeforeExit: Boolean = false,
+    val quickAddEnabled: Boolean = true,
+    val showTransactionTags: Boolean = true,
+    val longPressToEdit: Boolean = true,
+    val defaultReminderLeadDays: Int = 1,
+    val defaultTxType: String = "EXPENSE",
+    val rememberLastCategory: Boolean = true,
+    val confirmTxDelete: Boolean = true,
+    val groupByDate: Boolean = true,
+    val defaultAnalyticsPeriod: String = "7D",
+    val defaultAnalyticsMode: String = "QUICK_STATS",
+    val budgetWarningThresholdPercent: Int = 80,
+    val autoSuggestCategory: Boolean = true,
+    val soundFeedbackEnabled: Boolean = false,
+    /** "OPEN_APP" (opening the app counts) or "LOG_TRANSACTION" (only days with a record count). */
+    val streakRule: String = "OPEN_APP",
+    /** "EVERY_DAY", "MILESTONES" or "OFF" — when the streak celebration opens by itself. */
+    val streakCelebration: String = "EVERY_DAY",
+    val streakFreezesEnabled: Boolean = true,
+    val showDashboardStreak: Boolean = true,
+    val insightsOnDashboard: Boolean = true,
+    /** One of InsightSensitivity names: "LOW", "NORMAL", "HIGH". */
+    val insightSensitivity: String = "NORMAL",
+)
+
+sealed class AppSettingsIntent {
+    data class SetPin(val pin: String?) : AppSettingsIntent()
+    data class ResetPinLockout(val attempts: Int = 0) : AppSettingsIntent()
+    data class SetAnimationsEnabled(val enabled: Boolean) : AppSettingsIntent()
+    data class UpdateThemeMode(val mode: String) : AppSettingsIntent()
+    data class UpdateTheme(val index: Int, val hue: Float) : AppSettingsIntent()
+    data class UpdateLanguage(val lang: String) : AppSettingsIntent()
+    data class SetUserName(val name: String) : AppSettingsIntent()
+    data class SetUserDob(val dob: String) : AppSettingsIntent()
+    data class UpdateCurrency(val code: String, val symbol: String, val name: String) : AppSettingsIntent()
+    data class UpdateMonthlyBudget(val budget: Double) : AppSettingsIntent()
+    data class SetScreenshotProtection(val enabled: Boolean) : AppSettingsIntent()
+    data class UpdateFontFamily(val font: String) : AppSettingsIntent()
+    data class UpdateHapticsEnabled(val enabled: Boolean) : AppSettingsIntent()
+    data class UpdateHighContrastMode(val enabled: Boolean) : AppSettingsIntent()
+    data class UpdateCardGlowAnimation(val enabled: Boolean) : AppSettingsIntent()
+    data class SetAutoLockDuration(val duration: String) : AppSettingsIntent()
+    data class UpdateDefaultPaymentMode(val mode: String) : AppSettingsIntent()
+    data class UpdateHighAmountWarning(val enabled: Boolean, val threshold: Double) : AppSettingsIntent()
+    data class UpdateBillReminderTiming(val days: String) : AppSettingsIntent()
+    data class UpdateBillReminderPreferredTime(val time: String) : AppSettingsIntent()
+    data class UpdateBillAutoMarkPaid(val enabled: Boolean) : AppSettingsIntent()
+    data class SetBiometricEnabled(val enabled: Boolean) : AppSettingsIntent()
+    data class SetPrivacyModeEnabled(val enabled: Boolean) : AppSettingsIntent()
+    data class SetHideSensitiveAmounts(val enabled: Boolean) : AppSettingsIntent()
+    data class SetLockOnRestart(val enabled: Boolean) : AppSettingsIntent()
+    data class SetAutoBackupEnabled(val enabled: Boolean) : AppSettingsIntent()
+    data class SetLastBackupTimestamp(val value: String) : AppSettingsIntent()
+    data class UpdateTextSize(val label: String) : AppSettingsIntent()
+    data class UpdateCompactLayout(val enabled: Boolean) : AppSettingsIntent()
+    data class UpdateDateFormat(val format: String) : AppSettingsIntent()
+    data class UpdateFirstDayOfWeek(val day: String) : AppSettingsIntent()
+    data class UpdateShowCents(val enabled: Boolean) : AppSettingsIntent()
+    data class UpdateConfirmBeforeExit(val enabled: Boolean) : AppSettingsIntent()
+    data class UpdateQuickAdd(val enabled: Boolean) : AppSettingsIntent()
+    data class UpdateShowTransactionTags(val enabled: Boolean) : AppSettingsIntent()
+    data class UpdateLongPressToEdit(val enabled: Boolean) : AppSettingsIntent()
+    data class UpdateDefaultReminderLeadDays(val days: Int) : AppSettingsIntent()
+    data class UpdateDefaultTxType(val type: String) : AppSettingsIntent()
+    data class UpdateRememberLastCategory(val enabled: Boolean) : AppSettingsIntent()
+    data class UpdateConfirmTxDelete(val enabled: Boolean) : AppSettingsIntent()
+    data class UpdateGroupByDate(val enabled: Boolean) : AppSettingsIntent()
+    data class UpdateDefaultAnalyticsPeriod(val period: String) : AppSettingsIntent()
+    data class UpdateDefaultAnalyticsMode(val mode: String) : AppSettingsIntent()
+    data class UpdateBudgetWarningThresholdPercent(val percent: Int) : AppSettingsIntent()
+    data class UpdateAutoSuggestCategory(val enabled: Boolean) : AppSettingsIntent()
+    data class UpdateSoundFeedbackEnabled(val enabled: Boolean) : AppSettingsIntent()
+    data class UpdateStreakRule(val rule: String) : AppSettingsIntent()
+    data class UpdateStreakCelebration(val mode: String) : AppSettingsIntent()
+    data class UpdateStreakFreezesEnabled(val enabled: Boolean) : AppSettingsIntent()
+    data class UpdateShowDashboardStreak(val enabled: Boolean) : AppSettingsIntent()
+    data class UpdateInsightsOnDashboard(val enabled: Boolean) : AppSettingsIntent()
+    data class UpdateInsightSensitivity(val level: String) : AppSettingsIntent()
+    object ReloadStateAfterWipe : AppSettingsIntent()
+    data class UpdateAnimationEnabled(val enabled: Boolean) : AppSettingsIntent()
+}
+
+class AppSettingsManager private constructor(private val context: Context) {
+    companion object {
+        const val PREFS_NAME = "app_settings_prefs"
+        @Volatile
+        private var INSTANCE: AppSettingsManager? = null
+        fun getInstance(context: Context): AppSettingsManager {
+            return INSTANCE ?: synchronized(this) {
+                INSTANCE ?: AppSettingsManager(context.applicationContext).also { INSTANCE = it }
+            }
+        }
+
+        fun resetInstanceForTesting() {
+            INSTANCE = null
+        }
+    }
+
+    private val prefs: SharedPreferences = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+
+    init {
+        // Remove obsolete preferences left by older Firebase, cloud-sync, and Google sign-in builds.
+        prefs.edit()
+            .remove("ai_consent_enabled")
+            .remove("ai_daily_request_count")
+            .remove("ai_last_request_date")
+            .remove("sync_mode")
+            .remove("last_cloud_sync_timestamp")
+            .remove("cloud_sync_status")
+            .remove("is_google_signed_in")
+            .remove("google_account_email")
+            .remove("google_profile_name")
+            .remove("google_profile_photo_url")
+            .apply()
+    }
+
+    private val _state = MutableStateFlow(loadInitialState())
+    val state: StateFlow<AppSettingsState> = _state.asStateFlow()
+
+    private fun loadInitialState(): AppSettingsState {
+        var rawPin = prefs.getString("app_pin", null)
+        if (!rawPin.isNullOrBlank() && !rawPin.startsWith("v2:") && !rawPin.startsWith("v3:")) {
+            val upgraded = PinSecurityUtils.hashPin(rawPin)
+            prefs.edit().putString("app_pin", upgraded).commit()
+            rawPin = upgraded
+        }
+
+        val initialLockoutWall = prefs.getLong("pin_lockout_until_wall", 0L)
+        val currency = prefs.getString("currency_code", prefs.getString("selected_currency_code", "INR")) ?: "INR"
+        val unit = com.agon.app.ui.CurrencyManager.getByCode(currency)
+        val warningCurrency = prefs.getString("warning_currency",currency) ?: currency
+        val warning = prefs.getLong("warning_minor", Money.fromDouble(prefs.getFloat("high_amount_threshold", 5000f).toDouble(),warningCurrency))
+        val budgetCurrency = prefs.getString("monthly_budget_currency",currency) ?: currency
+        val budget = if (prefs.contains("monthly_budget_minor")) {
+            val minor = prefs.getLong("monthly_budget_minor", 0L)
+            Money.toDouble(Money.convertOrNull(minor, budgetCurrency, currency) ?: 0L, currency)
+        } else prefs.getFloat("monthly_budget",0f).toDouble()
+
+        return AppSettingsState(
+            appPin = rawPin,
+            isAppLocked = !rawPin.isNullOrBlank(),
+            pinLockoutUntil = initialLockoutWall,
+            language = prefs.getString("language", prefs.getString("selected_language", "English")) ?: "English",
+            themeMode = prefs.getString("theme_mode", "SYSTEM") ?: "SYSTEM",
+            themeIndex = prefs.getInt("theme_index", 0),
+            customThemeHue = prefs.getFloat("custom_theme_hue", 210f),
+            isFollowDeviceColors = prefs.getBoolean("follow_device_colors", false),
+            currencyCode = unit.code,
+            currencySymbol = unit.symbol,
+            currencyName = unit.name,
+            monthlyBudget = budget,
+            privacyModeEnabled = prefs.getBoolean("privacy_mode_enabled", false),
+            hideSensitiveAmounts = prefs.getBoolean("hide_sensitive_amounts", false),
+            screenshotProtection = prefs.getBoolean("screenshot_protection", false),
+            autoLockDuration = prefs.getString("auto_lock_duration", "NEVER") ?: "NEVER",
+            biometricEnabled = prefs.getBoolean("biometric_enabled", false),
+            fontFamily = prefs.getString("font_family", "Default") ?: "Default",
+            hapticsEnabled = prefs.getBoolean("haptics_enabled", true),
+            highContrastMode = prefs.getBoolean("high_contrast_mode", false),
+            cardGlowAnimation = prefs.getBoolean("card_glow_animation", true),
+            defaultPaymentMode = prefs.getString("default_payment_mode", "UPI") ?: "UPI",
+            highAmountWarningEnabled = prefs.getBoolean("high_amount_warning_enabled", false),
+            highAmountThreshold = Money.toDouble(Money.convert(warning,warningCurrency,currency),currency),
+            billReminderTiming = prefs.getString("bill_reminder_timing", "0") ?: "0",
+            billReminderPreferredTime = prefs.getString("bill_reminder_preferred_time", "09:00") ?: "09:00",
+            billAutoMarkPaid = prefs.getBoolean("bill_auto_mark_paid", false),
+            autoBackupEnabled = prefs.getBoolean("auto_backup_enabled", false),
+            lastBackupTimestamp = prefs.getString("last_backup_timestamp", "Never") ?: "Never",
+            isAnimationEnabled = prefs.getBoolean("animations_enabled", true),
+            textSize = prefs.getString("text_size_option", "Normal") ?: "Normal",
+            compactLayout = prefs.getBoolean("is_compact_layout", false),
+            dateFormat = prefs.getString("date_format", "dd/MM/yyyy") ?: "dd/MM/yyyy",
+            firstDayOfWeek = prefs.getString("first_day_of_week", "Monday") ?: "Monday",
+            showCents = prefs.getBoolean("show_cents", true),
+            confirmBeforeExit = prefs.getBoolean("confirm_before_exit", false),
+            quickAddEnabled = prefs.getBoolean("quick_add_enabled", true),
+            showTransactionTags = prefs.getBoolean("show_transaction_tags", true),
+            longPressToEdit = prefs.getBoolean("long_press_to_edit", true),
+            defaultReminderLeadDays = prefs.getInt("default_reminder_lead_days", 1),
+            defaultTxType = prefs.getString("default_tx_type", "EXPENSE") ?: "EXPENSE",
+            rememberLastCategory = prefs.getBoolean("remember_last_category", true),
+            confirmTxDelete = prefs.getBoolean("confirm_tx_delete", true),
+            groupByDate = prefs.getBoolean("group_by_date", true),
+            defaultAnalyticsPeriod = prefs.getString("default_analytics_period", "7D") ?: "7D",
+            defaultAnalyticsMode = prefs.getString("default_analytics_mode", "QUICK_STATS") ?: "QUICK_STATS",
+            budgetWarningThresholdPercent = prefs.getInt("budget_warning_threshold_pct", 80),
+            autoSuggestCategory = prefs.getBoolean("auto_suggest_category", true),
+            soundFeedbackEnabled = prefs.getBoolean("sound_feedback_enabled", false),
+            streakRule = prefs.getString("streak_rule", "OPEN_APP") ?: "OPEN_APP",
+            streakCelebration = prefs.getString("streak_celebration", "EVERY_DAY") ?: "EVERY_DAY",
+            streakFreezesEnabled = prefs.getBoolean("streak_freezes_enabled", true),
+            showDashboardStreak = prefs.getBoolean("show_dashboard_streak", true),
+            insightsOnDashboard = prefs.getBoolean("insights_on_dashboard", true),
+            insightSensitivity = prefs.getString("insight_sensitivity", "NORMAL") ?: "NORMAL",
+        )
+    }
+
+    fun getLockoutStatus(): PinSecurityUtils.LockoutStatus {
+        val nowWall = System.currentTimeMillis()
+        val nowElapsed = android.os.SystemClock.elapsedRealtime()
+        val lockoutUntilWall = prefs.getLong("pin_lockout_until_wall", 0L)
+        val lockoutUntilElapsed = prefs.getLong("pin_lockout_until_elapsed", 0L)
+        val lastAttemptWall = prefs.getLong("pin_last_attempt_wall", 0L)
+        val lastLockoutDuration = prefs.getLong("pin_last_lockout_duration", 0L)
+        val savedBootCount = prefs.getInt("pin_saved_boot_count", 0)
+        val currentBootCount = try {
+            android.provider.Settings.Global.getInt(
+                context.contentResolver,
+                android.provider.Settings.Global.BOOT_COUNT,
+                0
+            )
+        } catch (_: Exception) { 0 }
+
+        return PinSecurityUtils.calculateLockoutStatus(
+            nowWall = nowWall,
+            nowElapsed = nowElapsed,
+            currentBootCount = currentBootCount,
+            lockoutUntilWall = lockoutUntilWall,
+            lockoutUntilElapsed = lockoutUntilElapsed,
+            lastAttemptWall = lastAttemptWall,
+            savedBootCount = savedBootCount,
+            lastLockoutDuration = lastLockoutDuration
+        )
+    }
+
+    fun recordFailedPinAttempt(): PinSecurityUtils.LockoutStatus {
+        val currentAttempts = prefs.getInt("pin_failed_attempts", 0) + 1
+        val delayMs = PinSecurityUtils.lockoutDelayMs(currentAttempts)
+        val nowWall = System.currentTimeMillis()
+        val nowElapsed = android.os.SystemClock.elapsedRealtime()
+        val currentBootCount = try {
+            android.provider.Settings.Global.getInt(
+                context.contentResolver,
+                android.provider.Settings.Global.BOOT_COUNT,
+                0
+            )
+        } catch (_: Exception) { 0 }
+
+        val lockoutUntilWall = if (delayMs > 0) nowWall + delayMs else 0L
+        val lockoutUntilElapsed = if (delayMs > 0) nowElapsed + delayMs else 0L
+
+        prefs.edit()
+            .putInt("pin_failed_attempts", currentAttempts)
+            .putLong("pin_lockout_until_wall", lockoutUntilWall)
+            .putLong("pin_lockout_until_elapsed", lockoutUntilElapsed)
+            .putLong("pin_last_attempt_wall", nowWall)
+            .putLong("pin_last_lockout_duration", delayMs)
+            .putInt("pin_saved_boot_count", currentBootCount)
+            .commit()
+
+        _state.value = _state.value.copy(pinLockoutUntil = lockoutUntilWall)
+        return getLockoutStatus()
+    }
+
+    fun resetPinLockoutAndAttempts() {
+        prefs.edit()
+            .putInt("pin_failed_attempts", 0)
+            .putLong("pin_lockout_until_wall", 0L)
+            .putLong("pin_lockout_until_elapsed", 0L)
+            .putLong("pin_last_lockout_duration", 0L)
+            .commit()
+        _state.value = _state.value.copy(pinLockoutUntil = 0L)
+    }
+
+    fun reloadStateAfterWipe() {
+        _state.value = loadInitialState()
+    }
+
+    fun dispatch(intent: AppSettingsIntent) {
+        _state.value = when (intent) {
+            is AppSettingsIntent.SetPin -> {
+                if (intent.pin.isNullOrBlank()) {
+                    prefs.edit().remove("app_pin").commit()
+                    _state.value.copy(appPin = null, isAppLocked = false)
+                } else {
+                    val hashed = if (intent.pin.startsWith("v2:") || intent.pin.startsWith("v3:")) {
+                        intent.pin
+                    } else {
+                        PinSecurityUtils.hashPin(intent.pin)
+                    }
+                    prefs.edit().putString("app_pin", hashed).commit()
+                    _state.value.copy(appPin = hashed, isAppLocked = true)
+                }
+            }
+            is AppSettingsIntent.UpdateLanguage -> {
+                prefs.edit().putString("language", intent.lang).putString("selected_language", intent.lang).apply()
+                _state.value.copy(language = intent.lang)
+            }
+            is AppSettingsIntent.UpdateThemeMode -> {
+                prefs.edit().putString("theme_mode", intent.mode).apply()
+                _state.value.copy(themeMode = intent.mode)
+            }
+            is AppSettingsIntent.UpdateTheme -> {
+                prefs.edit().putInt("theme_index", intent.index).putFloat("custom_theme_hue", intent.hue).apply()
+                _state.value.copy(themeIndex = intent.index, customThemeHue = intent.hue)
+            }
+            is AppSettingsIntent.UpdateCurrency -> {
+                val before = _state.value
+                // Project limits from their original units, not from the last rounded display value.
+                val budgetCode = prefs.getString("monthly_budget_currency",before.currencyCode) ?: before.currencyCode
+                val budgetMinor = prefs.getLong("monthly_budget_minor",Money.fromDouble(before.monthlyBudget,before.currencyCode))
+                val warningCode = prefs.getString("warning_currency",before.currencyCode) ?: before.currencyCode
+                val warningMinor = prefs.getLong("warning_minor",Money.fromDouble(before.highAmountThreshold,before.currencyCode))
+                val limit = requireNotNull(Money.convertOrNull(budgetMinor,budgetCode,intent.code))
+                val warning = Money.toDouble(requireNotNull(Money.convertOrNull(warningMinor,warningCode,intent.code)),intent.code)
+                prefs.edit().putString("currency_code", intent.code)
+                    .putString("warning_currency", warningCode).putLong("warning_minor",warningMinor)
+                    .putString("stats_currency_code",intent.code).putString("stats_currency_symbol",intent.symbol).putString("stats_currency_name",intent.name)
+                    .putString("currency_symbol", intent.symbol)
+                    .putString("currency_name", intent.name)
+                    .putString("selected_currency_code",intent.code)
+                    .putString("selected_currency_symbol",intent.symbol)
+                    .putString("selected_currency_name",intent.name)
+                    .putLong("monthly_budget_minor", budgetMinor).putString("monthly_budget_currency", budgetCode)
+                    .remove("monthly_budget").apply()
+                before.copy(currencyCode = intent.code, currencySymbol = intent.symbol, currencyName = intent.name, monthlyBudget = Money.toDouble(limit,intent.code), highAmountThreshold = warning)
+            }
+            is AppSettingsIntent.UpdateMonthlyBudget -> {
+                val currency = _state.value.currencyCode
+                val limit = Money.fromDouble(intent.budget,currency)
+                prefs.edit().putLong("monthly_budget_minor",limit).putString("monthly_budget_currency",currency).remove("monthly_budget").apply()
+                _state.value.copy(monthlyBudget = Money.toDouble(limit,currency))
+            }
+            is AppSettingsIntent.SetAutoLockDuration -> {
+                prefs.edit().putString("auto_lock_duration", intent.duration).apply()
+                _state.value.copy(autoLockDuration = intent.duration)
+            }
+            is AppSettingsIntent.UpdateBillReminderTiming -> {
+                prefs.edit().putString("bill_reminder_timing", intent.days).apply()
+                _state.value.copy(billReminderTiming = intent.days)
+            }
+            is AppSettingsIntent.UpdateAnimationEnabled -> {
+                prefs.edit().putBoolean("animations_enabled", intent.enabled).apply()
+                _state.value.copy(isAnimationEnabled = intent.enabled)
+            }
+            is AppSettingsIntent.SetAnimationsEnabled -> {
+                prefs.edit().putBoolean("animations_enabled", intent.enabled).apply()
+                _state.value.copy(isAnimationEnabled = intent.enabled)
+            }
+            is AppSettingsIntent.SetUserName -> {
+                prefs.edit().putString("user_name", intent.name).apply()
+                _state.value.copy(userName = intent.name)
+            }
+            is AppSettingsIntent.SetUserDob -> {
+                prefs.edit().putString("user_dob", intent.dob).apply()
+                _state.value.copy(userDob = intent.dob)
+            }
+            is AppSettingsIntent.SetScreenshotProtection -> {
+                prefs.edit().putBoolean("screenshot_protection", intent.enabled).commit()
+                _state.value.copy(screenshotProtection = intent.enabled)
+            }
+            is AppSettingsIntent.UpdateFontFamily -> {
+                prefs.edit().putString("font_family", intent.font).apply()
+                _state.value.copy(fontFamily = intent.font)
+            }
+            is AppSettingsIntent.UpdateHapticsEnabled -> {
+                prefs.edit().putBoolean("haptics_enabled", intent.enabled).apply()
+                _state.value.copy(hapticsEnabled = intent.enabled)
+            }
+            is AppSettingsIntent.UpdateHighContrastMode -> {
+                prefs.edit().putBoolean("high_contrast_mode", intent.enabled).apply()
+                _state.value.copy(highContrastMode = intent.enabled)
+            }
+            is AppSettingsIntent.UpdateCardGlowAnimation -> {
+                prefs.edit().putBoolean("card_glow_animation", intent.enabled).apply()
+                _state.value.copy(cardGlowAnimation = intent.enabled)
+            }
+            is AppSettingsIntent.UpdateDefaultPaymentMode -> {
+                prefs.edit().putString("default_payment_mode", intent.mode).apply()
+                _state.value.copy(defaultPaymentMode = intent.mode)
+            }
+            is AppSettingsIntent.UpdateHighAmountWarning -> {
+                val code = _state.value.currencyCode
+                prefs.edit().putBoolean("high_amount_warning_enabled", intent.enabled)
+                    .putLong("warning_minor",Money.fromDouble(intent.threshold,code)).putString("warning_currency",code)
+                    .putFloat("high_amount_threshold", intent.threshold.toFloat()).apply()
+                _state.value.copy(highAmountWarningEnabled = intent.enabled, highAmountThreshold = intent.threshold)
+            }
+            is AppSettingsIntent.UpdateBillReminderPreferredTime -> {
+                prefs.edit().putString("bill_reminder_preferred_time", intent.time).apply()
+                _state.value.copy(billReminderPreferredTime = intent.time)
+            }
+            is AppSettingsIntent.UpdateBillAutoMarkPaid -> {
+                prefs.edit().putBoolean("bill_auto_mark_paid", intent.enabled).apply()
+                _state.value.copy(billAutoMarkPaid = intent.enabled)
+            }
+            is AppSettingsIntent.SetBiometricEnabled -> {
+                prefs.edit().putBoolean("biometric_enabled", intent.enabled).apply()
+                _state.value.copy(biometricEnabled = intent.enabled)
+            }
+            is AppSettingsIntent.SetPrivacyModeEnabled -> {
+                prefs.edit().putBoolean("privacy_mode_enabled", intent.enabled).apply()
+                _state.value.copy(privacyModeEnabled = intent.enabled)
+            }
+            is AppSettingsIntent.SetHideSensitiveAmounts -> {
+                prefs.edit().putBoolean("hide_sensitive_amounts", intent.enabled).apply()
+                _state.value.copy(hideSensitiveAmounts = intent.enabled)
+            }
+            is AppSettingsIntent.SetLockOnRestart -> {
+                prefs.edit().putBoolean("lock_on_restart", intent.enabled).apply()
+                _state.value
+            }
+            is AppSettingsIntent.SetAutoBackupEnabled -> {
+                prefs.edit().putBoolean("auto_backup_enabled", intent.enabled).apply()
+                _state.value.copy(autoBackupEnabled = intent.enabled)
+            }
+            is AppSettingsIntent.ResetPinLockout -> {
+                resetPinLockoutAndAttempts()
+                _state.value.copy(pinLockoutUntil = 0L)
+            }
+            is AppSettingsIntent.SetLastBackupTimestamp -> {
+                prefs.edit().putString("last_backup_timestamp", intent.value).apply()
+                _state.value.copy(lastBackupTimestamp = intent.value)
+            }
+            is AppSettingsIntent.UpdateTextSize -> {
+                prefs.edit().putString("text_size_option", intent.label).apply()
+                _state.value.copy(textSize = intent.label)
+            }
+            is AppSettingsIntent.UpdateCompactLayout -> {
+                prefs.edit().putBoolean("is_compact_layout", intent.enabled).apply()
+                _state.value.copy(compactLayout = intent.enabled)
+            }
+            is AppSettingsIntent.UpdateDateFormat -> {
+                prefs.edit().putString("date_format", intent.format).apply()
+                _state.value.copy(dateFormat = intent.format)
+            }
+            is AppSettingsIntent.UpdateFirstDayOfWeek -> {
+                prefs.edit().putString("first_day_of_week", intent.day).apply()
+                _state.value.copy(firstDayOfWeek = intent.day)
+            }
+            is AppSettingsIntent.UpdateShowCents -> {
+                prefs.edit().putBoolean("show_cents", intent.enabled).apply()
+                _state.value.copy(showCents = intent.enabled)
+            }
+            is AppSettingsIntent.UpdateConfirmBeforeExit -> {
+                prefs.edit().putBoolean("confirm_before_exit", intent.enabled).apply()
+                _state.value.copy(confirmBeforeExit = intent.enabled)
+            }
+            is AppSettingsIntent.UpdateQuickAdd -> {
+                prefs.edit().putBoolean("quick_add_enabled", intent.enabled).apply()
+                _state.value.copy(quickAddEnabled = intent.enabled)
+            }
+            is AppSettingsIntent.UpdateShowTransactionTags -> {
+                prefs.edit().putBoolean("show_transaction_tags", intent.enabled).apply()
+                _state.value.copy(showTransactionTags = intent.enabled)
+            }
+            is AppSettingsIntent.UpdateLongPressToEdit -> {
+                prefs.edit().putBoolean("long_press_to_edit", intent.enabled).apply()
+                _state.value.copy(longPressToEdit = intent.enabled)
+            }
+            is AppSettingsIntent.UpdateDefaultReminderLeadDays -> {
+                prefs.edit().putInt("default_reminder_lead_days", intent.days).apply()
+                _state.value.copy(defaultReminderLeadDays = intent.days)
+            }
+            is AppSettingsIntent.UpdateDefaultTxType -> {
+                prefs.edit().putString("default_tx_type", intent.type).apply()
+                _state.value.copy(defaultTxType = intent.type)
+            }
+            is AppSettingsIntent.UpdateRememberLastCategory -> {
+                prefs.edit().putBoolean("remember_last_category", intent.enabled).apply()
+                _state.value.copy(rememberLastCategory = intent.enabled)
+            }
+            is AppSettingsIntent.UpdateConfirmTxDelete -> {
+                prefs.edit().putBoolean("confirm_tx_delete", intent.enabled).apply()
+                _state.value.copy(confirmTxDelete = intent.enabled)
+            }
+            is AppSettingsIntent.UpdateGroupByDate -> {
+                prefs.edit().putBoolean("group_by_date", intent.enabled).apply()
+                _state.value.copy(groupByDate = intent.enabled)
+            }
+            is AppSettingsIntent.UpdateDefaultAnalyticsPeriod -> {
+                prefs.edit().putString("default_analytics_period", intent.period).apply()
+                _state.value.copy(defaultAnalyticsPeriod = intent.period)
+            }
+            is AppSettingsIntent.UpdateDefaultAnalyticsMode -> {
+                prefs.edit().putString("default_analytics_mode", intent.mode).apply()
+                _state.value.copy(defaultAnalyticsMode = intent.mode)
+            }
+            is AppSettingsIntent.UpdateBudgetWarningThresholdPercent -> {
+                prefs.edit().putInt("budget_warning_threshold_pct", intent.percent).apply()
+                _state.value.copy(budgetWarningThresholdPercent = intent.percent)
+            }
+            is AppSettingsIntent.UpdateAutoSuggestCategory -> {
+                prefs.edit().putBoolean("auto_suggest_category", intent.enabled).apply()
+                _state.value.copy(autoSuggestCategory = intent.enabled)
+            }
+            is AppSettingsIntent.UpdateSoundFeedbackEnabled -> {
+                prefs.edit().putBoolean("sound_feedback_enabled", intent.enabled).apply()
+                _state.value.copy(soundFeedbackEnabled = intent.enabled)
+            }
+            is AppSettingsIntent.UpdateStreakRule -> {
+                prefs.edit().putString("streak_rule", intent.rule).apply()
+                _state.value.copy(streakRule = intent.rule)
+            }
+            is AppSettingsIntent.UpdateStreakCelebration -> {
+                prefs.edit().putString("streak_celebration", intent.mode).apply()
+                _state.value.copy(streakCelebration = intent.mode)
+            }
+            is AppSettingsIntent.UpdateStreakFreezesEnabled -> {
+                prefs.edit().putBoolean("streak_freezes_enabled", intent.enabled).apply()
+                _state.value.copy(streakFreezesEnabled = intent.enabled)
+            }
+            is AppSettingsIntent.UpdateShowDashboardStreak -> {
+                prefs.edit().putBoolean("show_dashboard_streak", intent.enabled).apply()
+                _state.value.copy(showDashboardStreak = intent.enabled)
+            }
+            is AppSettingsIntent.UpdateInsightsOnDashboard -> {
+                prefs.edit().putBoolean("insights_on_dashboard", intent.enabled).apply()
+                _state.value.copy(insightsOnDashboard = intent.enabled)
+            }
+            is AppSettingsIntent.UpdateInsightSensitivity -> {
+                prefs.edit().putString("insight_sensitivity", intent.level).apply()
+                _state.value.copy(insightSensitivity = intent.level)
+            }
+            is AppSettingsIntent.ReloadStateAfterWipe -> {
+                loadInitialState()
+            }
+        }
+    }
+}
