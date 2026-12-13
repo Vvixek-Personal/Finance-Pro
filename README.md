@@ -1,14 +1,14 @@
 <!-- GLOW-LABS-README-HERO:START -->
 <p align="center">
-  <img width="100%" src="https://capsule-render.vercel.app/api?type=waving&height=205&section=header&color=0%3A064E3B%2C100%3A0F766E&text=Financer%20Pro&fontSize=52&fontColor=FFFFFF&fontAlignY=36&desc=Personal%20finance%2C%20made%20clearer&descAlignY=58&animation=fadeIn" alt="Financer Pro banner" />
+  <img width="100%" src="https://capsule-render.vercel.app/api?type=waving&height=220&section=header&color=0%3A064E3B%2C100%3A0F766E&text=Financer%20Pro&fontSize=54&fontColor=FFFFFF&fontAlignY=36&desc=Take%20control%20of%20your%20money&descAlignY=60&animation=fadeIn" alt="Financer Pro banner" />
 </p>
+
 <p align="center">
-  <a href="https://github.com/Vvixek-Personal/Financer-Pro"><img src="https://img.shields.io/github/stars/Vvixek-Personal/Financer-Pro?style=for-the-badge&logo=github&label=stars" alt="GitHub stars" /></a>
-  <img src="https://img.shields.io/github/commit-activity/t/Vvixek-Personal/Financer-Pro?style=for-the-badge&logo=git&label=total%20commits" alt="Total commits" />
-  <img src="https://img.shields.io/github/forks/Vvixek-Personal/Financer-Pro?style=for-the-badge&logo=github&label=forks" alt="Forks" />
-  <img src="https://img.shields.io/github/issues/Vvixek-Personal/Financer-Pro?style=for-the-badge&logo=github&label=issues" alt="Open issues" />
-  <img src="https://img.shields.io/github/last-commit/Vvixek-Personal/Financer-Pro/main?style=for-the-badge&logo=github&label=last%20commit" alt="Last commit" />
-  <img src="https://img.shields.io/github/contributors/Vvixek-Personal/Financer-Pro?style=for-the-badge&logo=github&label=contributors" alt="Contributors" />
+  <a href="https://github.com/Vvixek-Personal/Finance-Pro"><img src="https://img.shields.io/github/stars/Vvixek-Personal/Finance-Pro?style=for-the-badge&logo=github&label=stars" alt="GitHub stars" /></a>
+  <img src="https://img.shields.io/github/commit-activity/t/Vvixek-Personal/Finance-Pro?style=for-the-badge&logo=git&label=commit%20activity" alt="Commit activity" />
+  <img src="https://img.shields.io/github/forks/Vvixek-Personal/Finance-Pro?style=for-the-badge&logo=github&label=forks" alt="Forks" />
+  <img src="https://img.shields.io/github/issues/Vvixek-Personal/Finance-Pro?style=for-the-badge&logo=github&label=issues" alt="Open issues" />
+  <img src="https://img.shields.io/github/last-commit/Vvixek-Personal/Finance-Pro/main?style=for-the-badge&logo=github&label=last%20updated" alt="Last commit" />
 </p>
 <!-- GLOW-LABS-README-HERO:END -->
 
@@ -16,136 +16,150 @@
 
 # Financer Pro
 
-### Personal money tracking with a clearer view of where it goes.
+### A thoughtful Android app for understanding and managing your personal finances.
 
-A native Android finance tracker for transactions, accounts, budgets and visual insights.
+Track income and expenses, organize your money, set goals, and explore your financial activity in one place.
 
 <br/>
 
-<img src="https://img.shields.io/badge/ANDROID-NATIVE-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Android" />
-<img src="https://img.shields.io/badge/KOTLIN-ANDROID-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white" alt="Kotlin" />
-<img src="https://img.shields.io/badge/JETPACK-COMPOSE-4285F4?style=for-the-badge" alt="Jetpack Compose" />
-<img src="https://img.shields.io/badge/ROOM-LOCAL_DATABASE-59666C?style=for-the-badge" alt="Room" />
+<img src="https://img.shields.io/badge/PLATFORM-ANDROID-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Android" />
+<img src="https://img.shields.io/badge/LANGUAGE-KOTLIN-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white" alt="Kotlin" />
+<img src="https://img.shields.io/badge/UI-JETPACK_COMPOSE-4285F4?style=for-the-badge" alt="Jetpack Compose" />
+<img src="https://img.shields.io/badge/DATABASE-ROOM-59666C?style=for-the-badge" alt="Room" />
 
 <br/><br/>
 
-<a href="https://github.com/Vvixek-Personal/Financer-Pro"><img src="https://img.shields.io/badge/VIEW-REPOSITORY-161B22?style=for-the-badge&logo=github&logoColor=white" alt="View repository" /></a>
-<a href="https://github.com/Vvixek-Personal/Financer-Pro/issues"><img src="https://img.shields.io/badge/REPORT-AN_ISSUE-E5322D?style=for-the-badge" alt="Report an issue" /></a>
+<a href="https://github.com/Vvixek-Personal/Finance-Pro"><img src="https://img.shields.io/badge/EXPLORE-REPOSITORY-161B22?style=for-the-badge&logo=github&logoColor=white" alt="Explore repository" /></a>
+<a href="https://github.com/Vvixek-Personal/Finance-Pro/issues"><img src="https://img.shields.io/badge/REPORT-AN_ISSUE-E5322D?style=for-the-badge" alt="Report an issue" /></a>
+<a href="https://github.com/Vvixek-Personal/Finance-Pro/releases"><img src="https://img.shields.io/badge/VIEW-RELEASES-238636?style=for-the-badge&logo=github" alt="View releases" /></a>
 
 <br/><br/>
 
-**Created by Vivek Singh · Glow Labs**
+**Built by Vivek Singh · Glow Labs**
 
 </div>
 
 ---
 
-## Overview
+## About
 
-Financer Pro is an Android personal-finance app built with Kotlin and Jetpack Compose. Financial records are stored in a local Room database and exposed to the interface through a repository and ViewModel architecture.
+Financer Pro is a native Android personal-finance application. It is written in Kotlin and uses Jetpack Compose for its interface. The app opens a local finance ledger and uses a repository and ViewModel-based structure to connect stored data with the UI.
 
-## Features in the current source
+The goal is simple: make everyday money tracking easier to understand, maintain, and review.
 
-- **Transactions:** record income and expenses, choose categories, add notes and attach receipt imagery.
-- **Accounts:** manage cash and bank-style accounts, balances and transaction assignments.
-- **Budgets:** define category limits and review spending against those limits.
-- **Savings goals:** set targets and track contributions.
-- **Recurring entries:** configure repeating transactions and process upcoming occurrences.
-- **Bills and reminders:** manage due items and schedule reminder notifications.
-- **Analytics:** inspect category spending, time ranges, cash-flow trends and financial summaries.
-- **Assets and net worth:** view account and asset information in a dedicated area.
-- **Personalization:** configure currency, appearance, language, date/time and app preferences.
-- **Data tools:** export and import records, and use local recovery/backup utilities.
+## Features
 
-The source also includes biometric-related security components and a screenshot-protection setting. Availability depends on Android hardware, OS support and permissions.
+The project includes functionality for:
 
-## Technology
+- **Income and expenses** — record and organize everyday transactions.
+- **Accounts and balances** — keep financial account information together.
+- **Budgets** — set spending limits and monitor category usage.
+- **Savings goals** — define targets and follow progress.
+- **Recurring transactions** — manage repeating financial entries.
+- **Bills and reminders** — keep track of upcoming payment items.
+- **Analytics and insights** — review spending patterns and cash flow.
+- **Calendar views** — navigate financial activity by date.
+- **Personalization** — configure app appearance and preferences.
+- **Privacy controls** — includes biometric-related components and screenshot protection.
+- **Data tools** — local finance data and recovery/export-related utilities.
 
-| Layer | Implementation |
+Feature availability can depend on the current app build, Android version, device capabilities, and granted permissions.
+
+## Tech stack
+
+| Area | Technology |
 | --- | --- |
-| Language | Kotlin |
-| UI | Jetpack Compose and Material 3 |
-| Persistence | Room / SQLite |
-| State | ViewModel, Lifecycle and Kotlin Flow |
-| Background work | WorkManager |
-| Networking | Retrofit, OkHttp and Moshi |
-| Images | Coil |
-| Tests | JUnit, Robolectric, Compose UI and Android instrumentation |
+| Programming language | Kotlin |
+| UI toolkit | Jetpack Compose |
+| Design system | Material 3 |
+| Local persistence | Room / SQLite |
+| Preferences | DataStore |
+| App state | Android ViewModel and Kotlin Coroutines |
+| Background tasks | WorkManager |
+| Image loading | Coil 3 |
+| Serialization | Kotlinx Serialization |
+| Build system | Gradle with Kotlin DSL |
+| Tests | JUnit, Robolectric and Compose UI testing |
 
 ## Requirements
 
 - Android Studio with Android SDK support for API 36.
-- A JDK supported by the Android Gradle Plugin used by this project.
+- JDK 17.
 - Android SDK Platform 36.
-- Android 7.0 (API 24) or newer for installation.
+- Android 7.0 (API 24) or newer to install the app.
 
-The app currently declares minimum SDK 24, target SDK 36 and version 1.31.
+Current Android app configuration:
 
-## Open the project
+| Setting | Value |
+| --- | --- |
+| Application ID | `com.agon.app` |
+| Namespace | `com.agon.app` |
+| Minimum SDK | 24 |
+| Target SDK | 36 |
+| Compile SDK | 36 |
+| Version name | 1.32 (default; can be overridden with Gradle properties) |
+| Version code | 32 (default; can be overridden with Gradle properties) |
 
-~~~bash
-git clone https://github.com/Vvixek-Personal/Financer-Pro.git
-cd Financer-Pro
-~~~
+## Get started
 
-Open the project folder in Android Studio, allow Gradle sync to finish, install the required SDK components and run the app module on an emulator or device.
+Clone the repository:
 
-The repository currently does not include a Gradle wrapper script. Use Android Studio's configured Gradle installation or add a wrapper if you need reproducible command-line builds.
+```bash
+git clone https://github.com/Vvixek-Personal/Finance-Pro.git
+cd Finance-Pro
+```
+
+Open the project in Android Studio and allow Gradle to sync. Make sure the required Android SDK and JDK are installed, then select the `app` run configuration and launch it on an emulator or a connected Android device.
+
+The repository includes Gradle wrapper configuration. On systems with the wrapper scripts available, you can build the debug APK with:
+
+```bash
+./gradlew assembleDebug
+```
+
+On Windows:
+
+```bat
+gradlew.bat assembleDebug
+```
+
+The debug APK is normally generated under `app/build/outputs/apk/debug/`.
 
 ## Data and privacy
 
-Expenses, accounts, budgets, savings goals, recurring rules and reminders are represented in the Room database. The database is local to the app installation. Removing app data or uninstalling the app can affect stored records, so export or back up important information before maintenance or device changes.
+The app uses a local Room-backed finance ledger. Keep your own backups of important financial records and verify exported data before deleting app data, reinstalling, or moving to another device.
 
-The manifest requests permissions for network access, camera/receipt handling, notifications and biometric authentication. Permission availability varies by Android version.
+The Android manifest declares network, notification, vibration, and biometric-related permissions. Camera and fingerprint hardware features are declared as optional. Android may ask for permissions at runtime, and availability varies by device and OS version.
 
-Financer Pro is a record-keeping and analysis tool, not professional financial, tax or investment advice. Verify imported and exported data before relying on it.
+This project is a personal finance tracking tool. It does not provide professional financial, tax, or investment advice.
 
-## Project structure
+## Repository layout
 
-~~~text
-app/src/main/java/com/example/
-├── api/          # Network clients
-├── data/         # Room entities, DAO, database and repository
-└── ui/
-    ├── charts/
-    ├── components/
-    ├── health/
-    ├── insights/
-    ├── projections/
-    ├── screens/
-    └── settings/
-~~~
+The Android application source is under:
 
-Database schema snapshots are stored under app/schemas. When changing a Room entity, update its migration and schema snapshot together.
+```text
+app/
+├── build.gradle.kts
+├── schemas/
+└── src/
+    └── main/
+        ├── AndroidManifest.xml
+        ├── java/com/agon/app/
+        └── res/
+```
 
-## Scheduled Android releases
+The project uses Gradle Kotlin DSL files at the repository root and a Gradle wrapper configuration under `gradle/wrapper/`.
 
-Financer Pro's Android release workflow checks the repository on a daily schedule, but it **builds and publishes only when both conditions are met**:
+## Releases
 
-1. At least **15 full days** have passed since the last published release.
-2. Android app source or Android build configuration has changed since that release.
+Check the [GitHub Releases page](https://github.com/Vvixek-Personal/Finance-Pro/releases) for published builds. If no release is available, build the debug APK locally using the instructions above.
 
-README edits, documentation-only changes and workflow-only changes do not create a new APK release. When either condition is not met, the workflow exits before setting up the Android build.
+## Contributing
 
-Each release automatically:
-- Increments the patch version and Android version code.
-- Builds a versioned debug APK from the selected source commit.
-- Adds a source-change summary, changed-file list, commit references and APK SHA-256 checksum.
-- Uses GitHub's generated release notes for merged pull requests, with categories configured in [`.github/release.yml`](.github/release.yml).
-- Publishes the APK as a GitHub Release asset.
+Bug reports and practical improvement suggestions are welcome. Before opening an issue, check whether a similar report already exists.
 
-Release tags use `vMAJOR.MINOR.PATCH`. Download the [latest release](https://github.com/Vvixek-Personal/Financer-Pro/releases/latest) or browse the [release history](https://github.com/Vvixek-Personal/Financer-Pro/releases).
-
-### Getting better changelogs
-
-For detailed, readable release descriptions, use pull requests for app changes and apply labels such as `feature`, `bug`, `ui`, `performance` or `documentation`. GitHub groups merged PR titles using those labels. For direct commits, use descriptive subjects such as `feat: add monthly spending chart`, `fix: correct transaction totals` or `ui: improve scanner result screen`.
-
-The workflow also lists actual changed app files and links to the full code comparison. It does not invent feature descriptions from vague commit messages.
-
-**Build type:** CI-generated debug APK for testing and direct installation; not a production-signed Play Store build.
-## License
-
-No LICENSE file is currently present. All rights remain with the respective copyright holder unless a license is added.
+- [Open an issue](https://github.com/Vvixek-Personal/Finance-Pro/issues)
+- [Browse the source](https://github.com/Vvixek-Personal/Finance-Pro)
 
 ## Creator
 
