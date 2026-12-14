@@ -150,9 +150,18 @@ app/
 
 The project uses Gradle Kotlin DSL files at the repository root and a Gradle wrapper configuration under `gradle/wrapper/`.
 
-## Releases
+## Manual Android releases
 
-Check the [GitHub Releases page](https://github.com/Vvixek-Personal/Finance-Pro/releases) for published builds. If no release is available, build the debug APK locally using the instructions above.
+Finance Pro uses a manually triggered workflow at [`.github/workflows/manual-release.yml`](.github/workflows/manual-release.yml). To publish an APK, open **GitHub → Actions → Manual Android Release → Run workflow** and provide:
+
+- **Release version name:** a version such as `1.32` or `1.32.1`. Use a new version whose `vX.Y.Z` tag does not already exist.
+- **Release version code:** a positive integer higher than the version code of the previously distributed APK.
+
+The workflow validates the version format, positive version code and tag uniqueness; sets up JDK 17, Android SDK and Gradle; runs unit tests; builds a signed release APK; verifies its signature; and publishes the APK with release notes to GitHub Releases.
+
+Publishing requires the existing persistent signing credentials in repository Actions secrets: `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` and `ANDROID_KEY_PASSWORD`. Keep using the same signing key for future updates so Android can install the new APK over the existing app.
+
+This release workflow is **manual only**; ordinary pushes and pull requests do not publish APKs. Browse the [GitHub Releases page](https://github.com/Vvixek-Personal/Finance-Pro/releases) for existing published builds.
 
 ## Contributing
 
