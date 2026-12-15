@@ -9,6 +9,11 @@
   <img src="https://img.shields.io/github/forks/Vvixek-Personal/Finance-Pro?style=for-the-badge&logo=github&label=forks" alt="Forks" />
   <img src="https://img.shields.io/github/issues/Vvixek-Personal/Finance-Pro?style=for-the-badge&logo=github&label=issues" alt="Open issues" />
   <img src="https://img.shields.io/github/last-commit/Vvixek-Personal/Finance-Pro/main?style=for-the-badge&logo=github&label=last%20updated" alt="Last commit" />
+
+  <img src="https://img.shields.io/github/repo-size/Vvixek-Personal/Finance-Pro?style=for-the-badge&label=repo%20size" alt="Repository size" />
+  <img src="https://img.shields.io/github/languages/top/Vvixek-Personal/Finance-Pro?style=for-the-badge&label=primary%20language" alt="Primary language" />
+
+  <a href="https://github.com/Vvixek-Personal/Finance-Pro/releases/latest"><img src="https://img.shields.io/github/v/release/Vvixek-Personal/Finance-Pro?style=for-the-badge&label=latest%20release" alt="Latest release" /></a>
 </p>
 <!-- GLOW-LABS-README-HERO:END -->
 
@@ -150,6 +155,12 @@ app/
 
 The project uses Gradle Kotlin DSL files at the repository root and a Gradle wrapper configuration under `gradle/wrapper/`.
 
+## Latest published Android build
+
+The [latest GitHub release](https://github.com/Vvixek-Personal/Finance-Pro/releases/latest) contains the currently published APK and its release notes. Check that page for the exact tag, app version, build number and attached asset before installing. The repository's documented release workflow is manually triggered; source pushes alone should not be treated as an APK publication.
+
+
+
 ## Manual Android releases
 
 Finance Pro uses a manually triggered workflow at [`.github/workflows/manual-release.yml`](.github/workflows/manual-release.yml). To publish an APK, open **GitHub → Actions → Manual Android Release → Run workflow** and provide:
@@ -170,10 +181,13 @@ Bug reports and practical improvement suggestions are welcome. Before opening an
 - [Open an issue](https://github.com/Vvixek-Personal/Finance-Pro/issues)
 - [Browse the source](https://github.com/Vvixek-Personal/Finance-Pro)
 
-## Creator
+## Maintainer & project links
 
-**Vivek Singh** · **Glow Labs**
+Built by **Vivek Singh** · **Glow Labs**.
 
-GitHub: [@Vvixek-Personal](https://github.com/Vvixek-Personal)
+- **Repository:** [Finance-Pro](https://github.com/Vvixek-Personal/Finance-Pro)
+- **Issues and feedback:** [Open an issue](https://github.com/Vvixek-Personal/Finance-Pro/issues)
+- **Releases:** [View all releases](https://github.com/Vvixek-Personal/Finance-Pro/releases)
+- **GitHub profile:** [@Vvixek-Personal](https://github.com/Vvixek-Personal)
 
 © 2026 Vivek Singh · Glow Labs.
