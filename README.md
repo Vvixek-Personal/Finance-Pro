@@ -15,6 +15,7 @@
 
   <a href="https://github.com/Vvixek-Personal/Finance-Pro/releases/latest"><img src="https://img.shields.io/github/v/release/Vvixek-Personal/Finance-Pro?style=for-the-badge&label=latest%20release" alt="Latest release" /></a>
 </p>
+<p align="center"><img src="https://img.shields.io/badge/README-REFRESHED%20DEC%202026-64748B?style=for-the-badge&logo=readthedocs&logoColor=white" alt="README refreshed December 2026" /></p>
 <!-- GLOW-LABS-README-HERO:END -->
 
 <div align="center">
@@ -183,7 +184,9 @@ Bug reports and practical improvement suggestions are welcome. Before opening an
 
 ## Maintainer & project links
 
-Built by **Vivek Singh** · **Glow Labs**.
+> **Documentation refreshed:** 15 December 2026. This README was checked against the current `main` branch; use the linked Releases page to confirm which packaged builds are published.
+
+Maintained by **Vivek Singh** · **Glow Labs**.
 
 - **Repository:** [Finance-Pro](https://github.com/Vvixek-Personal/Finance-Pro)
 - **Issues and feedback:** [Open an issue](https://github.com/Vvixek-Personal/Finance-Pro/issues)
