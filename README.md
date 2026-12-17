@@ -184,7 +184,7 @@ Bug reports and practical improvement suggestions are welcome. Before opening an
 
 ## Maintainer & project links
 
-> **Documentation refreshed:** 15 December 2026. This README was checked against the current `main` branch; use the linked Releases page to confirm which packaged builds are published.
+> **Documentation refreshed:** 17 December 2026. This README was checked against the current `main` branch; use the linked Releases page to confirm which packaged builds are published.
 
 Maintained by **Vivek Singh** · **Glow Labs**.
 
@@ -194,3 +194,8 @@ Maintained by **Vivek Singh** · **Glow Labs**.
 - **GitHub profile:** [@Vvixek-Personal](https://github.com/Vvixek-Personal)
 
 © 2026 Vivek Singh · Glow Labs.
+
+## Connect with me
+
+- **GitHub:** [@Vvixek-Personal](https://github.com/Vvixek-Personal)
+- **Studio:** Glow Labs
