@@ -1,193 +1,262 @@
-<!-- GLOW-LABS-README:START -->
 <div align="center">
-  <img width="100%" src="https://capsule-render.vercel.app/api?type=rect&height=210&color=0%3A052E2B%2C55%3A0F766E%2C100%3A14B8A6&text=FINANCE%20PRO&fontSize=56&fontColor=FFFFFF&fontAlignY=42&desc=Your%20money.%20Your%20clarity.&descAlignY=68&animation=fadeIn" alt="Finance Pro — Your money. Your clarity." />
+  <img width="100%" src="https://capsule-render.vercel.app/api?type=rect&height=220&color=0%3A052E2B%2C52%3A0F766E%2C100%3A14B8A6&text=FINANCE%20PRO&fontSize=58&fontColor=FFFFFF&fontAlignY=42&desc=Your%20money.%20Your%20clarity.&descAlignY=68&animation=fadeIn" alt="Finance Pro — Your money. Your clarity." />
 
-  <h3>A native Android workspace for everyday personal finance.</h3>
-  <p>Track what comes in, understand what goes out, and keep your financial life organised.</p>
+  <br/><br/>
+  <img src="https://raw.githubusercontent.com/Vvixek-Personal/Finance-Pro/main/app/src/main/res/drawable/app_logo_modern.png" width="104" alt="Finance Pro app icon" />
+
+  <h1>Finance Pro</h1>
+  <p><strong>A thoughtful Android workspace for everyday personal finance.</strong></p>
+  <p>Track income and spending, organise accounts, plan budgets, follow savings goals, and understand your financial activity from one place.</p>
 
   <p>
-    <a href="https://github.com/Vvixek-Personal/Finance-Pro"><img src="https://img.shields.io/github/stars/Vvixek-Personal/Finance-Pro?style=flat-square&logo=github&label=stars" alt="Stars"></a>
-    <img src="https://img.shields.io/github/commit-activity/t/Vvixek-Personal/Finance-Pro?style=flat-square&logo=git&label=commits" alt="Commit activity">
-    <img src="https://img.shields.io/github/last-commit/Vvixek-Personal/Finance-Pro?style=flat-square&logo=github&label=updated" alt="Last commit">
-    <img src="https://img.shields.io/github/languages/top/Vvixek-Personal/Finance-Pro?style=flat-square&label=language" alt="Primary language">
+    <a href="https://github.com/Vvixek-Personal/Finance-Pro"><img src="https://img.shields.io/github/stars/Vvixek-Personal/Finance-Pro?style=for-the-badge&logo=github&label=stars" alt="GitHub stars" /></a>
+    <img src="https://img.shields.io/github/last-commit/Vvixek-Personal/Finance-Pro?style=for-the-badge&logo=github&label=last%20commit" alt="Last commit" />
+    <img src="https://img.shields.io/github/languages/top/Vvixek-Personal/Finance-Pro?style=for-the-badge&label=language" alt="Primary language" />
+    <img src="https://img.shields.io/badge/ANDROID-API%2024%2B-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Android API 24 and newer" />
+    <img src="https://img.shields.io/badge/KOTLIN-NATIVE-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white" alt="Kotlin" />
   </p>
+
   <p>
     <a href="https://github.com/Vvixek-Personal/Finance-Pro/releases">Releases</a> ·
+    <a href="https://github.com/Vvixek-Personal/Finance-Pro/actions">GitHub Actions</a> ·
     <a href="https://github.com/Vvixek-Personal/Finance-Pro/issues">Report a bug</a> ·
-    <a href="https://github.com/Vvixek-Personal">More from Glow Labs</a>
+    <a href="https://github.com/Vvixek-Personal">GitHub profile</a>
   </p>
-  <sub><strong>Vivek Singh · Glow Labs</strong></sub>
+  <p><strong>Vivek Singh · Glow Labs</strong></p>
 </div>
-<!-- GLOW-LABS-README:END -->
 
 ---
 
-## At a glance
+## Contents
 
-| | |
+- [Overview](#overview)
+- [Feature highlights](#feature-highlights)
+- [Technology](#technology)
+- [Requirements](#requirements)
+- [Build and run](#build-and-run)
+- [Project structure](#project-structure)
+- [Data, privacy and recovery](#data-privacy-and-recovery)
+- [Manual Android releases](#manual-android-releases)
+- [Contributing](#contributing)
+- [License](#license)
+- [Maintainer](#maintainer)
+
+## Overview
+
+Finance Pro is a native Android personal-finance application built with **Kotlin** and **Jetpack Compose**. The app uses a local **Room** database for financial records and a ViewModel-based state layer to keep the interface and data in sync.
+
+The project focuses on the everyday cycle of personal finance: record transactions, organise accounts, set spending limits, plan savings, and review where money is going.
+
+| Project detail | Current configuration |
 |---|---|
-| **Platform** | Android |
-| **Language** | Kotlin |
-| **UI** | Jetpack Compose · Material 3 |
-| **Local data** | Room / SQLite |
-| **Preferences** | DataStore |
-| **Minimum Android** | Android 7.0 · API 24 |
-| **Current app config** | Version 1.32 · Version code 32 (Gradle defaults) |
-| **Application ID** | `com.agon.app` |
+| Platform | Android |
+| Language | Kotlin |
+| UI | Jetpack Compose · Material 3 |
+| Local database | Room · SQLite |
+| Preferences | DataStore |
+| Application ID | `com.agon.app` |
+| Minimum Android | Android 7.0 · API 24 |
+| Compile / target SDK | 36 / 36 |
+| Default version | `1.32` · version code `32` |
 
-## What it helps you manage
+The version values shown above are the **Gradle defaults**. The manual release workflow can supply different version values when publishing a build.
 
-Finance Pro brings common money-management workflows together:
+## Feature highlights
 
-- **Income and expenses** — record transactions and review day-to-day activity.
-- **Accounts and balances** — keep account information and balances organised.
-- **Budgets** — define spending limits and follow category usage.
-- **Savings goals** — set targets and monitor progress.
-- **Recurring transactions** — keep repeating entries in view.
-- **Bills and reminders** — track upcoming payment items.
-- **Analytics** — review spending patterns and cash flow.
-- **Calendar** — browse financial activity by date.
-- **Personalisation** — adjust appearance and app preferences.
-- **Privacy and data tools** — biometric-related components, screenshot protection, and local data recovery/export utilities.
+<table>
+  <tr>
+    <td align="center" width="25%">
+      <img src="app/src/main/res/drawable/art_wallet.png" width="112" alt="Wallet illustration" /><br/>
+      <strong>Accounts</strong><br/>
+      <sub>Keep balances and transactions organised.</sub>
+    </td>
+    <td align="center" width="25%">
+      <img src="app/src/main/res/drawable/art_budget.png" width="112" alt="Budget illustration" /><br/>
+      <strong>Budgets</strong><br/>
+      <sub>Set limits and review category spending.</sub>
+    </td>
+    <td align="center" width="25%">
+      <img src="app/src/main/res/drawable/art_goal.png" width="112" alt="Savings goal illustration" /><br/>
+      <strong>Savings goals</strong><br/>
+      <sub>Track targets and progress over time.</sub>
+    </td>
+    <td align="center" width="25%">
+      <img src="app/src/main/res/drawable/art_bills.png" width="112" alt="Bills illustration" /><br/>
+      <strong>Bills</strong><br/>
+      <sub>Keep upcoming payments in view.</sub>
+    </td>
+  </tr>
+</table>
 
-The exact availability of a feature can depend on the current build, Android version, device hardware, and permissions.
+### Money and day-to-day activity
 
-## The experience
+- **Transactions:** record income and expenses, organise entries by category, and review financial activity.
+- **Accounts:** maintain account information and follow balances across the app.
+- **Calendar:** browse transactions and scheduled items by date.
+- **Recurring entries:** manage repeating transactions without having to recreate each entry manually.
 
-The app is built as a native Android application rather than a web wrapper. Jetpack Compose powers the interface, while ViewModels and Kotlin Coroutines connect screen state to the local data layer.
+### Planning and commitments
+
+- **Budgets:** set spending limits and monitor category usage.
+- **Savings goals:** create targets and track contributions.
+- **Bills and reminders:** keep due items and upcoming payments visible.
+- **Assets and net worth:** review asset groups, balances, and liabilities in one place.
+
+### Insights and control
+
+- **Analytics and spending trends:** explore financial summaries and changes over selected periods.
+- **Personalisation:** adjust appearance, currency, date and time formats, language, and other preferences.
+- **Data tools:** create local recovery snapshots and use the available export and restore utilities.
+- **Device-aware options:** biometric-related controls and notification features depend on Android version, device hardware, and granted permissions.
+
+Feature availability can change as the project evolves. The source code on the default branch is the reference for what is implemented.
 
 ## Technology
 
-| Layer | Implementation |
+| Layer | Tools |
 |---|---|
-| App language | Kotlin |
+| Language | Kotlin |
 | UI toolkit | Jetpack Compose |
-| Design components | Material 3 |
-| Persistence | Room / SQLite |
+| Design system | Material 3 |
+| Architecture and state | ViewModel · Kotlin Coroutines · Flow |
+| Local persistence | Room · SQLite |
 | Preferences | DataStore Preferences |
-| State and async work | Android ViewModel, Flow, Coroutines |
-| Background scheduling | WorkManager |
+| Background tasks | WorkManager |
 | Image loading | Coil 3 |
 | Serialization | Kotlinx Serialization |
-| Build | Gradle Kotlin DSL |
-| Tests | JUnit, Robolectric, Compose UI testing |
+| Build system | Gradle Kotlin DSL · Android Gradle Plugin |
+| Testing | JUnit · Robolectric · Compose UI testing |
 
-## Run it locally
+## Requirements
 
-### Prerequisites
+To build the project locally, install:
 
-- Android Studio with Android SDK support
-- JDK 17
-- Android SDK Platform 36
-- An emulator or Android device running Android 7.0 (API 24) or newer
+- **Android Studio** with Android SDK support.
+- **JDK 17**.
+- **Android SDK Platform 36**.
+- An emulator or physical device running **Android 7.0 (API 24) or newer** to install and run the app.
 
-### Clone
+## Build and run
 
-~~~bash
+### 1. Clone the repository
+
+```bash
 git clone https://github.com/Vvixek-Personal/Finance-Pro.git
 cd Finance-Pro
-~~~
+```
 
-Open the project in Android Studio and let Gradle sync. Select the app run configuration and launch it on an emulator or connected device.
+### 2. Open in Android Studio
 
-### Build a debug APK
+Open the cloned folder in Android Studio, allow the Gradle sync to complete, and run the **app** configuration on an emulator or connected Android device.
 
-Linux / macOS:
+### 3. Build a debug APK
 
-~~~bash
+**Linux / macOS**
+```bash
 ./gradlew assembleDebug
-~~~
+```
 
-Windows:
-
-~~~bat
+**Windows**
+```bat
 gradlew.bat assembleDebug
-~~~
+```
 
-The debug APK is normally written to:
+The debug APK is generated at:
 
-~~~text
-app/build/outputs/apk/debug/
-~~~
+```text
+app/build/outputs/apk/debug/app-debug.apk
+```
 
-## Version configuration
+### 4. Run the unit tests
 
-The app module currently uses:
+**Linux / macOS**
+```bash
+./gradlew testDebugUnitTest
+```
 
-| Gradle setting | Value |
-|---|---:|
-| Application ID | `com.agon.app` |
-| Minimum SDK | 24 |
-| Compile SDK | 36 |
-| Target SDK | 36 |
-| Default version name | 1.32 |
-| Default version code | 32 |
+**Windows**
+```bat
+gradlew.bat testDebugUnitTest
+```
 
-The version name and code can be overridden with the Gradle properties `releaseVersionName` and `releaseVersionCode`.
+Debug builds are intended for development and testing. They are not a substitute for a properly signed production release.
 
-## Publishing an Android release
+## Project structure
 
-Finance Pro's APK publishing workflow is **manual**. It does not publish a new APK just because code is pushed.
+The Android application code is organised under `app/src/main/java/com/agon/app/`:
 
-1. Open **GitHub → Actions → Manual Android Release**.
-2. Choose **Run workflow**.
-3. Enter a new release version name, such as `1.32.1`.
-4. Enter a positive version code higher than the previously distributed build.
-5. Start the workflow and review its result in Actions.
+```text
+com/agon/app/
+├── api/             # API and integration code
+├── data/            # Room database, models, repositories and preferences
+└── ui/
+    ├── charts/      # Chart and analytics helpers
+    ├── components/  # Reusable interface and data components
+    ├── screens/     # Home, transactions, accounts, budgets and other screens
+    ├── settings/    # Preference and settings screens
+    └── theme/       # App theme, colours and typography
+```
 
-The workflow validates the version and tag, sets up the Android build environment, runs unit tests, builds a signed release APK, verifies its signature, and publishes the APK with release notes.
+Room schema snapshots are stored in `app/schemas/`. Database changes should include the corresponding migration and updated schema snapshot so existing user data remains compatible.
 
-Release signing requires these repository Actions secrets:
+## Data, privacy and recovery
+
+- **Local records:** financial records are stored using the Room database on the device.
+- **Recovery snapshots:** the app includes local snapshot creation and restore tools. Automatic daily snapshots can be enabled in the app's settings.
+- **On-device storage:** local snapshots are not cloud backups. They can be lost when app data is cleared or the app is uninstalled.
+- **Exports:** review exported reports and files before sharing them; they may contain sensitive financial information.
+- **Permissions:** Android controls access to notifications, biometrics, and other device capabilities. Availability varies by Android version and hardware.
+
+Keep a separate copy of important financial records before reinstalling the app, changing devices, or clearing app storage. Finance Pro is a personal tracking tool, not financial, tax, or investment advice.
+
+## Manual Android releases
+
+APK publishing is **manual**. A normal push or README edit does not publish a release.
+
+To publish a build:
+
+1. Open [GitHub Actions](https://github.com/Vvixek-Personal/Finance-Pro/actions/workflows/manual-release.yml).
+2. Select **Manual Android Release**, then choose **Run workflow**.
+3. Enter a new version name and a version code higher than the one used by the previous distributed build.
+4. Start the workflow and review the run.
+
+The workflow runs the unit tests, builds a release APK, verifies its signature, generates release notes, and publishes the APK to GitHub Releases. It also checks the version format and prevents reuse of an existing `v<version>` tag.
+
+### Required repository secrets
+
+Release signing requires these GitHub Actions secrets:
 
 - `ANDROID_KEYSTORE_BASE64`
 - `ANDROID_KEYSTORE_PASSWORD`
 - `ANDROID_KEY_ALIAS`
 - `ANDROID_KEY_PASSWORD`
 
-Keep the same signing key for future updates. If the signing identity changes, Android may refuse to install an update over an existing installation. Never commit a keystore or signing password.
+Use the same persistent signing key for future updates. Android may reject an update if the signing certificate does not match the app already installed on the device. Never commit a keystore or signing passwords to the repository.
 
-- [Latest release](https://github.com/Vvixek-Personal/Finance-Pro/releases/latest)
+- [Latest release page](https://github.com/Vvixek-Personal/Finance-Pro/releases/latest)
 - [All releases](https://github.com/Vvixek-Personal/Finance-Pro/releases)
-- [Manual release workflow](https://github.com/Vvixek-Personal/Finance-Pro/actions/workflows/manual-release.yml)
+- [Manual Android Release workflow](https://github.com/Vvixek-Personal/Finance-Pro/actions/workflows/manual-release.yml)
 
-## Data, privacy and safety
-
-Finance data is stored locally through the Room-backed database. Keep your own backups of important records, and verify exported data before clearing app storage, reinstalling, or moving to another device.
-
-The Android manifest declares network, notification, vibration and biometric-related permissions. Some hardware features are optional, and runtime permission behaviour depends on Android and the device.
-
-Finance Pro is a personal tracking tool. It is not financial, tax, or investment advice.
-
-## Project layout
-
-~~~text
-Finance-Pro/
-├── app/
-│   ├── build.gradle.kts
-│   ├── schemas/
-│   └── src/main/
-│       ├── AndroidManifest.xml
-│       ├── java/com/agon/app/
-│       └── res/
-├── gradle/
-├── build.gradle.kts
-├── settings.gradle.kts
-├── gradlew
-└── gradlew.bat
-~~~
+**Before installing an older published APK**, check its release notes, version information, and signing identity. Do not assume every existing release asset was built from the current `main` branch.
 
 ## Contributing
 
-Bug reports and focused improvement suggestions are welcome. Please check existing issues before opening a duplicate.
+Bug reports and focused improvement suggestions are welcome.
 
-- [Open an issue](https://github.com/Vvixek-Personal/Finance-Pro/issues)
-- [Browse the source](https://github.com/Vvixek-Personal/Finance-Pro)
+- Search [existing issues](https://github.com/Vvixek-Personal/Finance-Pro/issues) before opening a duplicate.
+- Include your Android version, device details, and clear reproduction steps when reporting a bug.
+- Keep database migrations and exported Room schema snapshots in sync when changing persisted models.
 
----
+## License
+
+No `LICENSE` file is currently present. Unless a license is added, all rights remain with the respective copyright holder.
+
+## Maintainer
 
 <div align="center">
-  <strong>Made by Vivek Singh · Glow Labs</strong><br>
+  <strong>Vivek Singh · Glow Labs</strong><br/>
   <a href="https://github.com/Vvixek-Personal">GitHub profile</a> ·
-  <a href="https://github.com/Vvixek-Personal/Finance-Pro">Finance Pro repository</a>
-  <br><sub>README reviewed against the main branch · 26 December 2026</sub>
+  <a href="https://github.com/Vvixek-Personal/Finance-Pro">Finance Pro repository</a> ·
+  <a href="https://github.com/Vvixek-Personal/Finance-Pro/issues">Feedback and issues</a>
+  <br/><sub>Built with care at Glow Labs.</sub>
 </div>
