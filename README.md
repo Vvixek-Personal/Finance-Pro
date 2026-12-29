@@ -260,3 +260,11 @@ No `LICENSE` file is currently present. Unless a license is added, all rights re
   <a href="https://github.com/Vvixek-Personal/Finance-Pro/issues">Feedback and issues</a>
   <br/><sub>Built with care at Glow Labs.</sub>
 </div>
+
+---
+
+## Additional data integrity notes
+
+Keep amounts, currencies, dates, categories and balance calculations consistent across transaction, account and planning areas. Prefer precise decimal representations for money and define rounding rules. Keep Room entities, DAOs, repositories and schema snapshots aligned, and add tested migrations when persisted structures change.
+
+Verify summaries against known sample data, including empty accounts and date-range boundaries. Test export, restore and recovery with disposable records. Local snapshots are not an independent backup; retain a separate copy of important exports. Preserve the same signing key and increase the version code for distributed updates.
